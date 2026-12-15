@@ -1,2 +1,3 @@
-# social-contract-demo
-The Social Contract UI demos (v1-v4). Demo files, mock data labelled.
+# The Social Contract UI demos
+
+Clickable UI concept demos (v1 to v4). Open versions.html for the list of versions.

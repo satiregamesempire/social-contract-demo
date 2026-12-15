@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Social Contract · v40 UI demo · v1</title>
+<style>
+:root{--bg:#F8FAFC;--card:#FFFFFF;--line:#E2E8F0;--line2:#EEF2F7;--ink:#0F172A;--ink2:#475569;--ink3:#94A3B8;--indigo:#4F46E5;--indigo-s:#EEF2FF;--em:#059669;--em-s:#ECFDF5;--am:#B45309;--am-s:#FFFBEB;--rose:#BE5B6E;--rose-s:#FDF2F4;--slate-s:#F1F5F9;--r:12px;--sh:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.05)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#EEF1F5;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.num,.tab{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+/* demo bar */
+.demobar{position:sticky;top:0;z-index:50;height:44px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#0F172A;color:#E2E8F0;font-size:12.5px}
+.demobar b{color:#fff;font-weight:600}.vbadge{background:#4F46E5;color:#fff;border-radius:999px;padding:2px 8px;font-weight:600;font-size:11px}
+.seg{display:inline-flex;background:#1E293B;border-radius:8px;padding:3px}.seg button{border:0;background:transparent;color:#CBD5E1;padding:4px 12px;border-radius:6px;font-size:12.5px}.seg button.on{background:#fff;color:#0F172A;font-weight:600}
+.seg.lt{background:#E9EDF3}.seg.lt button{color:#475569}.seg.lt button.on{background:#fff;color:#0F172A;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.demobar .sp{flex:1}.demobar .hint{color:#94A3B8}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11px;color:var(--ink2);background:#fff}
+.demobar .kbd{background:#1E293B;border-color:#334155;color:#CBD5E1}
+/* generic */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:16px}.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:8px}.wrap{flex-wrap:wrap}.grow{flex:1}
+.muted{color:var(--ink2)}.faint{color:var(--ink3)}.small{font-size:12px}.xs{font-size:11px}
+h1{font-size:22px;letter-spacing:-.02em;margin:0}h2{font-size:17px;letter-spacing:-.01em;margin:0}h3{font-size:14px;margin:0}
+.eyebrow{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.big{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#CBD5E1;background:#FBFCFE}.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.pri:hover{background:#1E293B}
+.btn.ind{background:var(--indigo);border-color:var(--indigo);color:#fff}.btn.ghost{border-color:transparent;background:transparent}.btn.sm{padding:3px 8px;font-size:11.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11.5px;background:#fff;color:var(--ink2);white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-fact,.t-real{background:var(--em-s);color:var(--em)}.t-est,.t-repair{background:var(--am-s);color:var(--am)}.t-op,.t-shift{background:var(--indigo-s);color:var(--indigo)}.t-exp{background:var(--slate-s);color:#334155}.t-disp,.t-cost{background:var(--rose-s);color:var(--rose)}.t-price{background:#F0F9FF;color:#0369A1}.t-rat{background:var(--em-s);color:var(--em)}.t-law{background:var(--slate-s);color:#0F172A}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+a.door{color:inherit;text-decoration:underline;text-decoration-color:#A5B4FC;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;font-weight:500}
+a.door:hover{background:var(--indigo-s);text-decoration-color:var(--indigo)}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.ring text{font-weight:700}
+.bar{height:6px;border-radius:99px;background:var(--line2);overflow:hidden}.bar>i{display:block;height:100%;background:var(--indigo);border-radius:99px}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}table.t th{text-align:left;font-weight:600;color:var(--ink2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line)}table.t td{padding:8px;border-bottom:1px solid var(--line2)}table.t td.r,table.t th.r{text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;z-index:200;box-shadow:var(--sh);opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
+/* ===== desktop ===== */
+.desk{display:grid;grid-template-columns:240px 1fr 340px;grid-template-rows:52px 1fr auto;height:calc(100vh - 44px);background:var(--bg)}
+.dtop{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em}
+.logo .mk{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.nav{display:flex;gap:2px}.nav button{border:0;background:transparent;padding:6px 10px;border-radius:7px;color:var(--ink2);font-weight:500}.nav button.on{background:var(--slate-s);color:var(--ink)}.nav button:hover{color:var(--ink)}
+.search{flex:1;max-width:380px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink3);background:var(--bg);cursor:text}
+.impactpill{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff;cursor:pointer}
+.lrail{border-right:1px solid var(--line);background:#fff;overflow:auto;padding:14px 12px}
+.lrail .sec{margin-bottom:18px}.lrail .item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;color:var(--ink2);font-size:13px}.lrail .item:hover,.lrail .item.on{background:var(--slate-s);color:var(--ink)}
+.trail{display:flex;flex-direction:column;gap:2px;border-left:1.5px solid var(--line);margin-left:6px;padding-left:10px}.trail span{font-size:12px;color:var(--ink2);cursor:pointer}.trail span:last-child{color:var(--ink);font-weight:600}
+.center{overflow:auto;padding:22px 28px 40px}
+.rpane{border-left:1px solid var(--line);background:#fff;overflow:auto;padding:16px}
+.drawer{grid-column:1/4;border-top:1px solid var(--line);background:#fff}
+.drawer .dh{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;font-size:12.5px}
+.drawer .db{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px 12px;max-height:190px;overflow:auto}
+.lane{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}.lane h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.bitem{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;margin-bottom:6px}
+.newflash{animation:flash 1.2s ease}@keyframes flash{0%{background:var(--indigo-s)}100%{background:#fff}}
+/* ===== phone ===== */
+.phonewrap{min-height:calc(100vh - 44px);display:flex;justify-content:center;align-items:flex-start;padding:24px 0;gap:28px}
+.phone{width:390px;height:812px;border-radius:44px;background:#0F172A;padding:10px;box-shadow:0 20px 60px rgba(15,23,42,.25);position:relative}
+.screen{width:100%;height:100%;border-radius:36px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:12.5px;font-weight:600;flex:none}
+.phead{display:flex;align-items:center;gap:8px;padding:4px 16px 10px;flex:none}
+.pscroll{flex:1;overflow:auto;padding:0 14px 90px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 22px;backdrop-filter:blur(8px)}
+.tabbar button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--ink3)}.tabbar button.on{color:var(--ink);font-weight:600}
+.tabbar .cap{width:46px;height:46px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:-14px;box-shadow:0 6px 16px rgba(15,23,42,.25)}
+.sheetbg{position:absolute;inset:0;background:rgba(15,23,42,.28);z-index:20}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:62%;background:#fff;border-radius:20px 20px 0 0;z-index:21;padding:8px 16px 26px;overflow:auto;box-shadow:0 -10px 30px rgba(15,23,42,.12);animation:up .2s ease}
+.sheet .grab{width:38px;height:4px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sidenote{width:260px;margin-top:30px;font-size:12.5px;color:var(--ink2)}
+.sidenote .card{padding:14px}
+/* modal */
+.modalbg{position:fixed;inset:0;background:rgba(15,23,42,.32);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding-top:10vh}
+.modal{width:620px;max-width:94vw;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(15,23,42,.25);overflow:hidden;animation:up .18s ease}
+.inphone .modalbg{position:absolute;padding-top:0;align-items:flex-end;border-radius:36px;overflow:hidden}.inphone .modal{width:100%;border-radius:20px 20px 0 0;max-height:88%;overflow:auto}
+.cmdin{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.cmdres{max-height:380px;overflow:auto;padding:6px}.cmdres .ci{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}.cmdres .ci.sel,.cmdres .ci:hover{background:var(--slate-s)}
+.cmdres .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:8px 10px 4px;font-weight:600}
+textarea.ta{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;outline:none}textarea.ta:focus,.cmdin:focus{border-color:#A5B4FC}
+/* content blocks */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:0;overflow:hidden}.hero .vis{background:linear-gradient(160deg,#F8FAFC,#EEF2FF);border-right:1px solid var(--line);min-height:190px;display:flex;align-items:flex-end}
+.m-phone .hero{grid-template-columns:1fr}.m-phone .hero .vis{border-right:0;border-bottom:1px solid var(--line);min-height:150px}
+.brief{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.brief>.card{scroll-snap-align:start;flex:0 0 260px;cursor:pointer;transition:border-color .15s}.brief>.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.m-phone .brief>.card{flex-basis:80%}
+.steps{position:sticky;top:-22px;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:6px}
+.m-phone .steps{top:0;overflow-x:auto}
+.step{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;text-align:left;display:flex;align-items:center;gap:8px;min-width:max-content}.step .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--slate-s);color:var(--ink2)}
+.step.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.step.on .n{background:var(--ink);color:#fff}.step.done .n{background:var(--em-s);color:var(--em)}
+.claim{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.lblset{display:flex;gap:4px;flex-wrap:wrap}.lblset button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;color:var(--ink2)}
+.lblset button.on.f{background:var(--em-s);color:var(--em);border-color:#A7F3D0}.lblset button.on.e{background:var(--am-s);color:var(--am);border-color:#FDE68A}.lblset button.on.o{background:var(--indigo-s);color:var(--indigo);border-color:#C7D2FE}.lblset button.on.x{background:var(--slate-s);color:#334155;border-color:#CBD5E1}.lblset button.on.d{background:var(--rose-s);color:var(--rose);border-color:#F5C2CC}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line2);cursor:pointer}.check:last-child{border-bottom:0}
+.cb{width:18px;height:18px;border-radius:5px;border:1.5px solid #CBD5E1;flex:none;display:grid;place-items:center;margin-top:1px}.cb.on{background:var(--em);border-color:var(--em)}
+input[type=range]{width:100%;accent-color:#0F172A}
+.party{padding:12px;display:flex;flex-direction:column;gap:6px}
+.diffadd{background:var(--em-s);color:#065F46;border-radius:3px;padding:0 2px}.diffdel{background:var(--rose-s);color:#9F1239;text-decoration:line-through;border-radius:3px;padding:0 2px}
+.legal{font-family:ui-serif,Georgia,serif;font-size:13.5px;line-height:1.65}
+.tally{height:12px;border-radius:99px;background:var(--line2);position:relative;overflow:visible}.tally>i{display:block;height:100%;background:var(--em);border-radius:99px}.tally .th{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.gate{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}.gate.ok{border-color:#A7F3D0;background:var(--em-s)}
+.mapsvg{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;display:block}
+.mapsvg .nd{cursor:pointer}.mapsvg .nd:hover circle{stroke:#0F172A}
+.topic{padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}.topic:hover{border-color:#CBD5E1}
+.m-phone .grid2,.m-phone .grid3{grid-template-columns:1fr}
+.m-phone .center-pad{padding:0}
+.m-phone .big{font-size:30px}
+.pk .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.pk .doors .btn{justify-content:center}
+.rel{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--ink3);font-size:12.5px;text-align:center}
+.calm{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink3)}
+</style></head><body>
+<div class="demobar"><b>The Social Contract</b><span class="vbadge">v1</span><span class="hint">UI concept · product version 40</span><span class="sp"></span>
+<div class="seg" id="devseg"><button data-dev="phone">Phone</button><button data-dev="desktop">Desktop</button></div>
+<span class="hint">Shared live state · <span class="kbd">⌘K</span> / <span class="kbd">Ctrl K</span> search · <button class="btn sm" style="background:#1E293B;border-color:#334155;color:#CBD5E1" data-act="reset">Reset demo</button></span></div>
+<div id="root"></div><div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+/* ---------- icons ---------- */
+var IC={
+today:'<path d="M4 6h16M4 12h10M4 18h7"/>',explore:'<circle cx="12" cy="12" r="8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',plus:'<path d="M12 5v14M5 12h14"/>',map:'<circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 8l8-1.5M7 9l4 6.5M17 8l-4 7"/>',me:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/>',
+thread:'<path d="M5 6h14M5 12h14M5 18h8"/><circle cx="18" cy="18" r="2"/>',bill:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>',cam:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',type:'<path d="M5 6h14M12 6v13M9 19h6"/>',
+shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>',branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/>',pin:'<path d="M12 21s-6-6-6-11a6 6 0 0112 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',board:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="4" rx="1.5"/><rect x="13" y="10" width="7" height="10" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',chev:'<path d="M9 6l6 6-6 6"/>'
+};
+function ic(n,s){s=s||16;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function door(k,label){return '<a class="door" data-peek="'+k+'" tabindex="0">'+label+'</a>';}
+function fmtB(v){return (v<0?'−':'+')+'$'+Math.abs(v).toFixed(0)+'B';}
+
+/* ---------- knowledge (every door) ---------- */
+var PEEK={
+hosp16:{t:'$1.6T to hospitals',type:'Money',a:'U.S. hospital care spending was about $1.6 trillion in the latest year — roughly 31% of all national health spending.',src:'CMS National Health Expenditure Accounts',rel:'High',node:'m_hosp',topic:'Healthcare'},
+sn158:{t:'$158B over 10 years',type:'Money',a:'Upper end of the community model for full site-neutral outpatient pay. Official-style range sits lower ($98B–$158B) depending on which services are included.',src:'Community model v3 · compared to CBO-style range',rel:'Medium',node:'m_158',topic:'Healthcare'},
+cfr419:{t:'42 CFR Part 419',type:'Rule',a:'The federal rule that sets Medicare’s Hospital Outpatient Prospective Payment System (OPPS), including what off-campus hospital clinics are paid.',src:'eCFR · Title 42, Chapter IV',rel:'High',node:'r_419',topic:'Healthcare'},
+ssa1833:{t:'SSA §1833(t)(21)',type:'Rule',a:'Statute (from the 2015 Bipartisan Budget Act) that already pays some newer off-campus clinics at a site-neutral rate; older ones are grandfathered.',src:'Social Security Act · BBA 2015 §603',rel:'High',node:'r_603',topic:'Healthcare'},
+opps26:{t:'CMS 2026 OPPS rule',type:'Rule',a:'The annual outpatient payment rule. Open quest: confirm which drug-administration services moved to site-neutral pay this year.',src:'Federal Register · CMS final rule',rel:'Medium',node:'r_opps',topic:'Healthcare'},
+fmap:{t:'Medicaid match (FMAP)',type:'Rule',a:'Federal share of each state’s Medicaid costs, 50%–~77% by state income. Shifts here move cost between federal and state budgets.',src:'42 U.S.C. §1396d(b) · MACPAC',rel:'High',node:'r_fmap',topic:'Healthcare'},
+rural:{t:'Rural hospitals',type:'Party',a:'About 1,800 rural hospitals; outpatient revenue is a large share for many. Exposure to site-neutral pay depends on payer mix and size.',src:'AHA Fast Facts · KFF analysis',rel:'Medium',node:'p_rural',topic:'Healthcare'},
+patients:{t:'Patients',type:'Party',a:'Patients pay coinsurance on the facility fee. Lower outpatient rates cut what they owe for the same visit.',src:'MedPAC June report',rel:'High',node:'p_pat',topic:'Healthcare'},
+seniors:{t:'Seniors on Medicare',type:'Party',a:'67M+ enrolled. Part B coinsurance is 20% of the allowed amount, so a higher site rate means a higher bill for the same service.',src:'CMS enrollment snapshot',rel:'High',node:'p_sen',topic:'Healthcare'},
+employers:{t:'Employers',type:'Party',a:'Commercial plans often pay facility fees too. Some states now limit them; effects on premiums are estimated, not measured.',src:'State facility-fee laws tracker',rel:'Medium',node:'p_emp',topic:'Healthcare'},
+trust:{t:'Medicare HI Trust Fund',type:'Party',a:'Trustees project the hospital insurance fund can pay full benefits until the early 2030s, then about 89% of costs.',src:'Medicare Trustees Report',rel:'High',node:'p_trust',topic:'Healthcare'},
+workers:{t:'Health workers',type:'Party',a:'Outpatient clinic staff. Net effect is unclear: lower rates vs. demand moving to physician offices.',src:'BLS · community stress test',rel:'Low',node:'p_work',topic:'Healthcare'},
+insulin:{t:'State insulin cap result',type:'Money',a:'Two years in, measured out-of-pocket savings landed inside the community’s 2024 estimate range (low end).',src:'State insurance department report',rel:'High',node:'m_ins',topic:'Healthcare'},
+zoning:{t:'Local zoning & housing supply',type:'Rule',a:'Towns that allowed 2–4 unit homes by right saw permits rise faster than neighbors; size of effect is still disputed.',src:'Census building permits · peer studies',rel:'Medium',node:'t_house',topic:'Housing'},
+top1:{t:'Top 1% share of income tax',type:'Money',a:'The top 1% of filers paid about 40% of all federal individual income tax in the latest IRS data year, on about 22% of income.',src:'IRS Statistics of Income',rel:'High',node:'m_top1',topic:'Taxes'},
+cbo:{t:'CBO comparison',type:'Money',a:'Official scores are the referee for the Fiscal Review Engine. Where our score differs, the gap and reason are shown line by line.',src:'Congressional Budget Office',rel:'High',node:'m_cbo',topic:'Healthcare'},
+billmain:{t:'Site-Neutral Payment Act (community draft)',type:'Bill',a:'Pays the same Medicare rate for the same outpatient service, wherever it’s done. 3-year phase-in. Score: $156B net 10-yr federal savings.',src:'Thread #SC-2291 · branch main',rel:'High',node:'b_main',topic:'Healthcare'},
+billb:{t:'Branch B · Rural Safety-Net Carveout',type:'Bill',a:'Same as main, but exempts rural hospitals under 50 beds and funds a $12B transition fund.',src:'Thread #SC-2291 · branch B',rel:'High',node:'b_b',topic:'Healthcare'},
+ohio:{t:'Columbus, OH clinic sample',type:'Place',a:'Community price check: 41 clinic invoices from 6 hospital-owned sites; median facility fee $388.',src:'Member uploads (PII redacted) · 3 reviewers',rel:'Medium',node:'pl_oh',topic:'Healthcare'}
+};
+var REL={High:'#059669',Medium:'#B45309',Low:'#BE5B6E'};
+
+/* ---------- data ---------- */
+var CLAIMS0=[
+{id:'c1',txt:'Hospitals received '+door('hosp16','$1.6T')+' last year.',truth:'F',lab:'F',src:'CMS NHE Accounts',rel:'High',note:'Matches primary source within 1%.'},
+{id:'c2',txt:'Site-neutral pay would save Medicare '+door('sn158','$158B')+' over 10 years.',truth:'E',lab:'E',range:'$98B – $158B',src:'Community model v3 · CBO-style',rel:'Medium',note:'Estimate — show the range, not one number.'},
+{id:'c3',txt:'Hospital-owned clinics are paid more than independent offices for the same visit.',truth:'F',lab:null,src:'MedPAC June report',rel:'High',note:'Payment gap documented for clinic visits (G0463).'},
+{id:'c4',txt:door('rural','Rural hospitals')+' will close if this passes.',truth:'D',lab:null,src:'Op-ed · 2 conflicting studies',rel:'Low',note:'Studies disagree; exposure depends on payer mix.'},
+{id:'c5',txt:'My mom’s same infusion cost $640 more at the hospital clinic than across the street.',truth:'X',lab:'X',src:'Member experience · invoice verified',rel:'Medium',note:'Counts as experience, not as a fact about everyone.'},
+{id:'c6',txt:'Hospitals bought up practices just to bill facility fees.',truth:'O',lab:null,src:'Forum post',rel:'Low',note:'Motive claim — opinion unless backed by documents.'},
+{id:'c7',txt:door('seniors','Seniors')+' pay 20% coinsurance on the higher outpatient rate.',truth:'F',lab:'F',src:'CMS Part B cost-sharing',rel:'High',note:'Rule text confirms.'}
+];
+var LBL={F:['Fact','t-fact','f'],E:['Estimate','t-est','e'],O:['Opinion','t-op','o'],X:['Experience','t-exp','x'],D:['Disputed','t-disp','d']};
+var QS0=[
+{q:'How does it work?',a:'Same Medicare rate for the same outpatient service, at a hospital clinic or a doctor’s office.',d:true},
+{q:'Who is affected?',a:door('patients','Patients')+', '+door('rural','rural hospitals')+', '+door('seniors','seniors')+', '+door('employers','employers')+'.',d:true},
+{q:'How much?',a:door('sn158','$98B–$158B')+' 10-yr federal savings; patients save ~$29B in coinsurance.',d:true},
+{q:'What does it replace?',a:'The grandfathering in '+door('ssa1833','SSA §1833(t)(21)')+'.',d:true},
+{q:'Who runs it?',a:'CMS, through the annual '+door('opps26','OPPS rule')+' under '+door('cfr419','42 CFR §419')+'.',d:true},
+{q:'When?',a:'3-year phase-in starting the next payment year.',d:true},
+{q:'What happens when the money runs out?',a:'Needs the 10-yr view: savings flow to the '+door('trust','HI Trust Fund')+'. Does it move the depletion date?',d:false,hard:true},
+{q:'How will we know it worked?',a:'Not yet set: pick measures (clinic prices, rural closures, patient bills) and a review date.',d:false}
+];
+var BOARD0=[
+{id:'b1',t:'CMS NHE: hospital spend $1.6T',lane:'Reviewed',k:'hosp16'},
+{id:'b2',t:'MedPAC: clinic visit payment gap',lane:'Reviewed'},
+{id:'b3',t:'Does site-neutral move the Trust Fund date?',lane:'Needs research',k:'trust'},
+{id:'b4',t:'Which rural hospitals are under 50 beds?',lane:'Dig deeper',k:'rural'},
+{id:'b5',t:'Mom’s infusion invoice (redacted)',lane:'Experience'},
+{id:'b6',t:'2026 OPPS drug-admin changes',lane:'Needs research',k:'opps26'}
+];
+var THREADS=[
+{id:'SC-2291',t:'Site-Neutral Hospital Billing',topic:'Healthcare',ring:6,n:'1,284 contributors'},
+{id:'SC-2207',t:'Medicaid Match (FMAP) Formula Update',topic:'Healthcare',ring:4,n:'612 contributors'},
+{id:'SC-1980',t:'Facility Fees on Commercial Plans',topic:'Healthcare',ring:7,n:'903 contributors'},
+{id:'SC-3012',t:'By-Right Duplexes & Local Zoning',topic:'Housing',ring:5,n:'2,140 contributors'},
+{id:'SC-2875',t:'Top-Bracket Rate vs Base Broadening',topic:'Taxes',ring:3,n:'3,322 contributors'},
+{id:'SC-3101',t:'Transmission Line Permitting',topic:'Energy',ring:4,n:'780 contributors'},
+{id:'SC-2650',t:'Congressional Stock Trading Ban',topic:'Congress',ring:8,n:'5,011 contributors'}
+];
+var TOPICS=[
+{n:'Healthcare',num:'$4.9T',cap:'national health spend',th:214,sp:[3,4,4,5,6,6,7]},
+{n:'Taxes',num:'$2.4T',cap:'individual income tax',th:188,sp:[5,4,5,6,5,6,6]},
+{n:'Housing',num:'3.8M',cap:'estimated home shortfall',th:97,sp:[2,3,3,4,5,6,7]},
+{n:'Energy',num:'2,600 GW',cap:'waiting in grid queues',th:63,sp:[2,2,3,4,4,5,6]},
+{n:'Congress',num:'18%',cap:'bills that get a floor vote',th:121,sp:[4,4,3,4,5,5,5]},
+{n:'Infrastructure',num:'42K',cap:'bridges in poor condition',th:58,sp:[5,5,4,4,4,3,3]},
+{n:'Education',num:'$857B',cap:'K-12 spending, all levels',th:74,sp:[3,3,4,4,4,5,5]},
+{n:'Defense',num:'$850B',cap:'annual base budget',th:66,sp:[4,4,5,5,5,6,6]},
+{n:'Labor',num:'7.1M',cap:'job openings',th:49,sp:[6,7,6,5,5,4,4]},
+{n:'Courts',num:'64%',cap:'civil cases with a lawyer on one side only',th:31,sp:[3,3,3,4,4,4,5]},
+{n:'Local & State',num:'90K',cap:'local governments',th:142,sp:[2,3,4,4,5,5,6]}
+];
+var GRID=[
+{d:'Healthcare',p:'Same price for the same care',s:'Under repair',th:'SC-2291'},
+{d:'Healthcare',p:'Insulin you can afford',s:'Real law tracked',th:'SC-1544'},
+{d:'Taxes',p:'Simple, fair filing',s:'Broken',th:'SC-2875'},
+{d:'Housing',p:'Homes people can afford near work',s:'Under repair',th:'SC-3012'},
+{d:'Energy',p:'Reliable power, fast connection',s:'Broken',th:'SC-3101'},
+{d:'Congress',p:'Members don’t trade on what they regulate',s:'Ratified',th:'SC-2650'},
+{d:'Infrastructure',p:'Safe bridges and roads',s:'Under repair',th:'SC-1902'},
+{d:'Education',p:'Every kid reads by 3rd grade',s:'Real law tracked',th:'SC-1411'},
+{d:'Defense',p:'Every dollar can be audited',s:'Broken',th:'SC-2230'},
+{d:'Courts',p:'Help for people without lawyers',s:'Under repair',th:'SC-2790'}
+];
+var STATUS={'Broken':'t-disp','Under repair':'t-repair','Ratified':'t-rat','Real law tracked':'t-law'};
+var FISCAL=[
+{l:'Pay clinic visits at office rate',tag:'Price cut',v:[-96,-96]},
+{l:'Drug administration at office rate',tag:'Price cut',v:[-41,-41]},
+{l:'Retire duplicate facility-fee codes',tag:'Real cut',v:[-21,-19]},
+{l:'CMS rollout & audits',tag:'Added cost',v:[2,2]},
+{l:'Rural transition fund (<50 beds)',tag:'Added cost',v:[0,12]},
+{l:'Hospitals raise commercial prices (est.)',tag:'Shift',v:[18,11]}
+];
+var TAGC={'Real cut':'t-real','Price cut':'t-price','Added cost':'t-cost','Shift':'t-shift'};
+
+/* ---------- map graph ---------- */
+var NODES=[
+{id:'t_health',l:'Healthcare',ty:'topic',x:360,y:220},{id:'t_tax',l:'Taxes',ty:'topic',x:600,y:90},{id:'t_house',l:'Housing',ty:'topic',x:620,y:360,k:'zoning'},
+{id:'b_main',l:'Site-Neutral Act',ty:'bill',x:470,y:300,k:'billmain'},{id:'b_b',l:'Branch B · Rural',ty:'bill',x:560,y:240,k:'billb'},
+{id:'r_419',l:'42 CFR §419',ty:'rule',x:250,y:110,k:'cfr419'},{id:'r_603',l:'SSA §1833(t)',ty:'rule',x:150,y:180,k:'ssa1833'},{id:'r_opps',l:'2026 OPPS',ty:'rule',x:370,y:80,k:'opps26'},{id:'r_fmap',l:'Medicaid FMAP',ty:'rule',x:140,y:300,k:'fmap'},
+{id:'m_hosp',l:'$1.6T hospitals',ty:'money',x:260,y:330,k:'hosp16'},{id:'m_158',l:'$158B 10-yr',ty:'money',x:380,y:390,k:'sn158'},{id:'m_cbo',l:'CBO range',ty:'money',x:500,y:410,k:'cbo'},{id:'m_top1',l:'Top 1% · 40%',ty:'money',x:690,y:170,k:'top1'},{id:'m_ins',l:'Insulin cap result',ty:'money',x:100,y:400,k:'insulin'},
+{id:'p_rural',l:'Rural hospitals',ty:'party',x:640,y:290,k:'rural'},{id:'p_pat',l:'Patients',ty:'party',x:470,y:150,k:'patients'},{id:'p_sen',l:'Seniors',ty:'party',x:560,y:140,k:'seniors'},{id:'p_trust',l:'HI Trust Fund',ty:'party',x:280,y:420,k:'trust'},{id:'p_emp',l:'Employers',ty:'party',x:180,y:240,k:'employers'},
+{id:'c_c4',l:'“Rural closures”',ty:'claim',x:700,y:400},{id:'c_c3',l:'Clinic pay gap',ty:'claim',x:330,y:160},{id:'pl_oh',l:'Columbus, OH',ty:'place',x:80,y:110,k:'ohio'}
+];
+var EDGES=[['t_health','b_main'],['t_health','r_419'],['t_health','m_hosp'],['t_health','p_pat'],['t_health','r_fmap'],['t_health','c_c3'],['b_main','b_b'],['b_main','m_158'],['b_main','m_cbo'],['b_main','r_419'],['b_main','r_603'],['b_b','p_rural'],['p_rural','c_c4'],['r_419','r_opps'],['r_419','r_603'],['m_158','p_trust'],['m_hosp','p_trust'],['p_pat','p_sen'],['p_sen','b_main'],['p_emp','t_health'],['t_tax','m_top1'],['t_tax','p_emp'],['t_house','b_b'],['m_ins','r_fmap'],['c_c3','pl_oh'],['c_c3','r_419'],['t_tax','p_sen']];
+var TYC={topic:'#0F172A',bill:'#4F46E5',rule:'#64748B',money:'#059669',party:'#B45309',claim:'#BE5B6E',place:'#0369A1'};
+var MYNODES=['m_hosp','c_c3','p_trust','p_rural','r_opps','b_main','b_b','m_158'];
+
+/* ---------- state (one store, both devices read it) ---------- */
+function fresh(){return {device:'desktop',screen:'today',step:1,claims:JSON.parse(JSON.stringify(CLAIMS0)),cf:'all',qs:JSON.parse(JSON.stringify(QS0)),phase:3,beds:0,board:JSON.parse(JSON.stringify(BOARD0)),peek:null,cmd:false,cmdq:'',cmdi:0,cap:false,capMode:'type',capText:'',capPhoto:false,capSpoke:false,billView:'plain',branch:'main',diff:'text',read:{summary:false,fiscal:false,stress:false},vote:null,rank:['main','b'],mapFocus:'community',layers:{money:true,law:true,people:true},mapSel:null,guess:30,revealed:false,brief:0,raw:false,drawer:true,trail:['Today'],branches:['Branch B · Rural Safety-Net Carveout'],session:0,minutes:18,limit:45,lens:false,expanded:{},chall:{},fresh:null};}
+var S=fresh();
+try{var saved=JSON.parse(sessionStorage.getItem('sc_v1')||'null');if(saved&&saved.claims)S=Object.assign(fresh(),saved,{cmd:false,cap:false});}catch(e){}
+function save(){try{sessionStorage.setItem('sc_v1',JSON.stringify(S));}catch(e){}}
+var root=document.getElementById('root');
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2200);}
+var SCREEN_NAME={today:'Today',explore:'Explore',thread:'Thread Studio',bill:'Bill & Score',map:'Map',me:'Me'};
+function go(s,step){if(s==='bill'){s='thread';step=5;}S.screen=s;if(step)S.step=step;S.peek=S.device==='phone'?null:S.peek;var nm=s==='thread'?(S.step===5?'Bill & Score':'Site-Neutral · '+STEPS[S.step-1]):SCREEN_NAME[s];if(S.trail[S.trail.length-1]!==nm){S.trail.push(nm);if(S.trail.length>6)S.trail.shift();}}
+var STEPS=['Breakdown','Claims','Finish','Stress Test','Bill'];
+
+/* ---------- derived ---------- */
+function qDone(){return S.qs.filter(function(q){return q.d;}).length;}
+function evidence(){var lab=S.claims.filter(function(c){return c.lab;});var ev=lab.filter(function(c){return c.lab==='F'||c.lab==='E';}).length;return {pct:lab.length?Math.round(ev/S.claims.length*100):0,ev:ev,lab:lab.length,n:S.claims.length};}
+function calc(){var cov=1-Math.min(.32,S.beds/100*.32);var ph=1-(S.phase-1)*.045;var hi=158*cov*ph,lo=98*cov*ph;return {hi:hi,lo:lo,mid:(hi+lo)/2,res:29*cov*ph,hosp:Math.round(S.beds*18)};}
+function fiscalCol(i){var real=0,price=0,add=0,shift=0;FISCAL.forEach(function(f){var v=f.v[i];if(f.tag==='Real cut')real+=v;else if(f.tag==='Price cut')price+=v;else if(f.tag==='Added cost')add+=v;else shift+=v;});return {real:real,price:price,add:add,shift:shift,net:real+price+add};}
+
+/* ---------- small visuals ---------- */
+function ring(done,total,size,stroke){size=size||64;stroke=stroke||7;var r=(size-stroke)/2,c=2*Math.PI*r,f=done/total;return '<svg class="ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#E2E8F0" stroke-width="'+stroke+'"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+(f>=1?'#059669':'#4F46E5')+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+(c*f)+' '+c+'" transform="rotate(-90 '+size/2+' '+size/2+')" style="transition:stroke-dasharray .4s"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="'+(size/4.4)+'" fill="#0F172A" font-family="inherit">'+done+'/'+total+'</text></svg>';}
+function spark(arr,w,h,col){w=w||80;h=h||24;var mx=Math.max.apply(null,arr),mn=Math.min.apply(null,arr);var pts=arr.map(function(v,i){return (i*(w/(arr.length-1))).toFixed(1)+','+(h-2-(v-mn)/((mx-mn)||1)*(h-4)).toFixed(1);}).join(' ');return '<svg width="'+w+'" height="'+h+'"><polyline points="'+pts+'" fill="none" stroke="'+(col||'#4F46E5')+'" stroke-width="1.6" stroke-linejoin="round"/></svg>';}
+function heroChart(){/* stacked bar: share of national health spending */var parts=[['Hospitals',31,'#0F172A'],['Physicians',20,'#4F46E5'],['Drugs',9,'#818CF8'],['Nursing & home',10,'#94A3B8'],['Other',30,'#CBD5E1']];var x=0,out='';parts.forEach(function(p){out+='<rect x="'+x+'%" y="0" width="'+p[1]+'%" height="18" fill="'+p[2]+'"/>';x+=p[1];});
+var yrs=[1.05,1.14,1.19,1.27,1.32,1.36,1.47,1.6];var bars='';yrs.forEach(function(v,i){var hh=v/1.6*96;bars+='<rect x="'+(i*30+4)+'" y="'+(110-hh)+'" width="20" height="'+hh+'" rx="3" fill="'+(i===yrs.length-1?'#0F172A':'#C7D2FE')+'"/>';});
+return '<div style="width:100%;padding:16px 18px"><svg viewBox="0 0 244 118" width="100%" height="130" preserveAspectRatio="xMinYMax meet">'+bars+'<text x="214" y="'+(110-96-4)+'" font-size="9" fill="#0F172A" font-weight="700">$1.6T</text><line x1="0" y1="110.5" x2="244" y2="110.5" stroke="#CBD5E1"/></svg><svg width="100%" height="18" style="border-radius:4px;display:block;margin-top:6px">'+out+'</svg><div class="xs faint" style="margin-top:4px">Hospitals ≈ 31% of national health spend · 8-yr trend</div></div>';}
+function sankey(){/* money flow: payers -> hospitals -> settings */return '<svg viewBox="0 0 520 190" width="100%" height="190"><g font-size="10.5" fill="#475569" font-family="inherit">'+
+'<path d="M90 20 C200 20,200 40,300 40 L300 86 C200 86,200 70,90 70Z" fill="#C7D2FE" opacity=".75"/>'+
+'<path d="M90 76 C200 76,200 88,300 88 L300 128 C200 128,200 120,90 120Z" fill="#A5B4FC" opacity=".6"/>'+
+'<path d="M90 126 C200 126,200 130,300 130 L300 160 C200 160,200 160,90 160Z" fill="#E0E7FF"/>'+
+'<path d="M310 40 C390 40,390 30,450 30 L450 96 C390 96,390 120,310 120Z" fill="#CBD5E1" opacity=".8"/>'+
+'<path d="M310 122 C390 122,390 108,450 108 L450 150 C390 150,390 160,310 160Z" fill="#0F172A" opacity=".85"/>'+
+'<rect x="80" y="20" width="10" height="50" fill="#4F46E5"/><rect x="80" y="76" width="10" height="44" fill="#4F46E5"/><rect x="80" y="126" width="10" height="34" fill="#4F46E5"/><rect x="300" y="40" width="10" height="120" fill="#0F172A"/>'+
+'<text x="0" y="48">Medicare</text><text x="0" y="101">Private</text><text x="0" y="146">Medicaid</text>'+
+'<text x="290" y="32" text-anchor="middle" fill="#0F172A" font-weight="600">Hospitals $1.6T</text>'+
+'<text x="456" y="62">Inpatient</text><text x="456" y="125" fill="#0F172A" font-weight="600">Outpatient</text><text x="456" y="139">clinics ← this bill</text>'+
+'</g></svg>';}
+function tenYear(c){var hi=c.hi/10,lo=c.lo/10,out='';for(var i=0;i<10;i++){var ramp=Math.min(1,(i+1)/S.phase);var h1=hi*ramp*6.5,h2=lo*ramp*6.5;out+='<rect x="'+(i*30+6)+'" y="'+(120-h1)+'" width="20" height="'+h1+'" rx="3" fill="#C7D2FE"/><rect x="'+(i*30+6)+'" y="'+(120-h2)+'" width="20" height="'+h2+'" rx="3" fill="#4F46E5"/><text x="'+(i*30+16)+'" y="134" font-size="8.5" text-anchor="middle" fill="#94A3B8">Y'+(i+1)+'</text>';}return '<svg viewBox="0 0 306 138" width="100%" height="150">'+out+'<line x1="0" y1="120.5" x2="306" y2="120.5" stroke="#CBD5E1"/></svg>';}
+
+/* ---------- peek card ---------- */
+function peekHTML(k,m){var p=PEEK[k];if(!p)return '';var onBoard=S.board.some(function(b){return b.k===k;});
+return '<div class="pk"><div class="row"><span class="eyebrow">'+p.type+' · '+p.topic+'</span><span class="grow"></span><button class="btn ghost sm" data-act="closepeek" aria-label="Close">'+ic('x',14)+'</button></div>'+
+'<h2 style="margin:4px 0 8px">'+p.t+'</h2><div style="font-size:14px">'+p.a+'</div>'+
+'<div class="row small muted" style="margin-top:10px"><span class="rel" style="color:'+REL[p.rel]+'"><span class="dot" style="background:'+REL[p.rel]+'"></span>'+p.rel+' reliability</span><span class="faint">·</span><span>'+p.src+'</span></div>'+
+'<div class="doors"><button class="btn" data-act="peekopen" data-arg="'+k+'">'+ic('open',14)+'Open</button><button class="btn '+(onBoard?'':'pri')+'" data-act="addboard" data-arg="'+k+'">'+(onBoard?ic('check',14)+'On board':ic('board',14)+'Add to board')+'</button><button class="btn" data-act="peekmap" data-arg="'+k+'">'+ic('pin',14)+'Show on Map</button></div>'+
+'<div class="xs faint" style="margin-top:10px">Every underlined name, number, rule, party or place opens a card like this.</div></div>';}
+
+/* ---------- screens ---------- */
+var V={};
+V.today=function(m){var e=evidence(),c=calc();
+var B=[
+{k:'Striking number',h:'Hospitals received '+door('hosp16','$1.6T')+' last year',s:'Up 9% in a year. Where does it go?',vis:'<svg viewBox="0 0 200 60" width="100%" height="60"><rect x="0" y="34" width="22" height="26" rx="3" fill="#C7D2FE"/><rect x="30" y="28" width="22" height="32" rx="3" fill="#C7D2FE"/><rect x="60" y="22" width="22" height="38" rx="3" fill="#C7D2FE"/><rect x="90" y="14" width="22" height="46" rx="3" fill="#A5B4FC"/><rect x="120" y="4" width="22" height="56" rx="3" fill="#0F172A"/></svg>',go:'thread',st:1},
+{k:'Topic story · Housing',h:'Towns that allowed duplexes '+door('zoning','by right')+' built faster',s:'3 studies, 1 still disputed.',vis:'<svg viewBox="0 0 200 60" width="100%" height="60"><g fill="none" stroke="#0F172A" stroke-width="1.6"><path d="M10 56V30l18-14 18 14v26z"/><path d="M56 56V24l22-16 22 16v32z" stroke="#4F46E5"/><path d="M110 56V34l14-10 14 10v22z"/></g><path d="M150 56c10-20 25-30 45-38" stroke="#059669" stroke-width="2" fill="none"/></svg>',go:'explore'},
+{k:'Open quest',h:'Verify the '+door('opps26','CMS 2026 outpatient')+' site-neutral billing rules',s:'14 people on it · ~20 min · earns a cited fact',vis:'<svg viewBox="0 0 200 60" width="100%" height="60"><rect x="8" y="6" width="70" height="50" rx="4" fill="#fff" stroke="#CBD5E1"/><path d="M18 18h50M18 27h40M18 36h46M18 45h28" stroke="#CBD5E1" stroke-width="3"/><circle cx="130" cy="30" r="18" fill="none" stroke="#4F46E5" stroke-width="2"/><path d="M143 43l14 14" stroke="#4F46E5" stroke-width="3"/></svg>',go:'thread',st:2},
+{k:'Real-world result',h:door('insulin','State insulin cap')+': outcome vs our 2024 estimate',s:'Landed inside the range (low end).',vis:'<svg viewBox="0 0 200 60" width="100%" height="60"><rect x="20" y="24" width="160" height="12" rx="6" fill="#FEF3C7"/><rect x="60" y="24" width="80" height="12" rx="6" fill="#FDE68A"/><circle cx="72" cy="30" r="7" fill="#059669"/><text x="20" y="54" font-size="9" fill="#94A3B8">estimate range</text><text x="64" y="15" font-size="9" fill="#059669" font-weight="700">actual</text></svg>',go:'explore'},
+{k:'Thread in motion',h:'Site-Neutral Hospital Billing',s:qDone()+' of 8 answers finished · branch B is new',vis:'<div style="display:flex;justify-content:center">'+ring(qDone(),8,58,6)+'</div>',go:'thread',st:3}
+];
+var b=B[S.brief];
+var h='<div class="col" style="gap:16px">';
+h+='<div class="row"><div class="grow"><div class="eyebrow">Saturday · Daily briefing</div><h1>Good afternoon, Sam.</h1></div>'+(m==='desktop'?'<div class="calm">'+ic('clock',14)+S.minutes+' of '+S.limit+' min today</div>':'')+'</div>';
+h+='<div class="card hero"><div class="vis">'+heroChart()+'</div><div class="pad col" style="justify-content:center"><div class="eyebrow">Today’s number</div><div class="big num">'+door('hosp16','$1.6T')+'</div><div class="muted">went to hospitals last year. A growing slice is billed through hospital-owned clinics at higher rates than a doctor’s office for the '+door('cfr419','same service')+'.</div><div class="row wrap" style="margin-top:4px"><button class="btn pri" data-go="thread" data-step="1">See where it goes '+ic('arrow',14)+'</button><button class="btn" data-peek="hosp16">Source</button></div></div></div>';
+h+='<div><div class="row" style="margin-bottom:8px"><h3>Your 5 for today</h3><span class="xs faint">'+(S.brief+1)+' of 5 · ends here, no feed</span><span class="grow"></span><button class="btn sm" data-act="brief" data-arg="-1">'+ic('back',13)+'</button><button class="btn sm" data-act="brief" data-arg="1">'+ic('chev',13)+'</button></div><div class="brief">';
+B.forEach(function(x,i){h+='<div class="card pad col'+(i===S.brief?' on':'')+'" data-act="briefsel" data-arg="'+i+'" style="gap:6px"><div class="eyebrow">'+(i+1)+' · '+x.k+'</div>'+x.vis+'<div style="font-weight:600">'+x.h+'</div><div class="small muted">'+x.s+'</div></div>';});
+h+='</div><div class="card pad row" style="margin-top:10px;gap:14px"><div class="grow"><div class="eyebrow">'+b.k+'</div><div style="font-weight:600">'+b.h+'</div></div><button class="btn ind" data-go="'+b.go+'"'+(b.st?' data-step="'+b.st+'"':'')+'>'+(S.brief===2?'Start quest':'Open')+' '+ic('arrow',14)+'</button></div></div>';
+h+='<div class="'+(m==='desktop'?'grid2':'col')+'">';
+h+='<div class="card pad col"><div class="eyebrow">Pick up where you left off</div><div class="row" style="gap:12px">'+ring(qDone(),8,52,6)+'<div class="grow"><div style="font-weight:600">Site-Neutral Hospital Billing</div><div class="small muted">Next: <b>'+(S.qs.filter(function(q){return !q.d;})[0]||{q:'Ready for stress test'}).q+'</b></div></div></div><button class="btn pri" data-go="thread" data-step="3">Continue · Finish it '+ic('arrow',14)+'</button></div>';
+h+='<div class="card pad col"><div class="eyebrow">Daily puzzle · Taxes</div><div style="font-weight:600">What share of federal income tax does the '+door('top1','top 1%')+' pay?</div>';
+if(!S.revealed){h+='<div class="row"><input type="range" min="0" max="80" value="'+S.guess+'" data-input="guess" aria-label="Your guess"><b class="num" id="guessv" style="width:44px;text-align:right">'+S.guess+'%</b></div><button class="btn ind" data-act="reveal">Lock guess & reveal</button>';}
+else{var off=Math.abs(S.guess-40);h+='<svg viewBox="0 0 300 34" width="100%" height="36"><rect x="0" y="12" width="300" height="8" rx="4" fill="#E2E8F0"/><circle cx="'+(S.guess/80*300)+'" cy="16" r="7" fill="#4F46E5"/><circle cx="'+(40/80*300)+'" cy="16" r="7" fill="#059669"/><text x="'+(S.guess/80*300)+'" y="33" font-size="9" text-anchor="middle" fill="#4F46E5">you '+S.guess+'%</text><text x="'+(40/80*300)+'" y="8" font-size="9" text-anchor="middle" fill="#059669" font-weight="700">actual ~40%</text></svg><div class="small">About <b>40%</b> of income tax, on about 22% of income. '+(off<=5?'Within 5 points — nice.':'You were '+off+' points off.')+' <span class="faint">IRS Statistics of Income.</span></div><div class="row"><button class="btn sm" data-go="explore">Explore Taxes</button><button class="btn sm" data-act="unreveal">Try again</button></div>';}
+h+='</div></div>';
+h+='<div class="card pad"><div class="row" style="gap:12px"><div class="grow"><div class="eyebrow">Your effect this month</div><div style="font-size:15px;margin-top:2px">Your <b class="num">'+(6)+' facts</b> were cited in <b>2 bills</b> and shifted a fiscal score by <b class="num">$4.2B</b>.</div><div class="xs faint" style="margin-top:4px">Counted from work you did, never from likes or followers.'+(S.session?' · +'+S.session+' contributions this session':'')+'</div></div><button class="btn" data-go="me">Impact record</button></div></div>';
+return h+'</div>';};
+
+V.explore=function(m){var h='<div class="col" style="gap:16px"><div><div class="eyebrow">Explore</div><h1>The whole contract, one place</h1><div class="muted">Every topic is a door. Pick one to see its biggest number, open threads, and what’s actually law.</div></div>';
+h+='<div class="'+(m==='desktop'?'grid3':'grid2')+'" style="'+(m==='phone'?'grid-template-columns:1fr 1fr':'')+'">';
+TOPICS.forEach(function(t){h+='<div class="card topic" data-act="topic" data-arg="'+t.n+'"><div class="row"><b>'+t.n+'</b><span class="grow"></span>'+(m==='desktop'?spark(t.sp,60,18):'')+'</div><div class="num" style="font-size:20px;font-weight:700;letter-spacing:-.02em">'+t.num+'</div><div class="xs muted">'+t.cap+'</div><div class="xs faint">'+t.th+' open threads</div></div>';});
+h+='</div><div class="card"><div class="pad row" style="padding-bottom:6px"><div class="grow"><h2>The Contract Grid</h2><div class="small muted">What was promised, and where it stands. Status changes only when a bill passes or a real-world result is measured.</div></div></div><table class="t"><thead><tr><th>Domain</th><th>Promise</th><th>Status</th>'+(m==='desktop'?'<th>Thread</th>':'')+'</tr></thead><tbody>';
+GRID.forEach(function(g){h+='<tr data-act="gridrow" data-arg="'+g.th+'" style="cursor:pointer"><td><b>'+g.d+'</b></td><td>'+g.p+'</td><td><span class="tag '+STATUS[g.s]+'">'+g.s+'</span></td>'+(m==='desktop'?'<td class="faint num">#'+g.th+'</td>':'')+'</tr>';});
+h+='</tbody></table><div class="pad row wrap xs muted" style="gap:12px"><span><span class="tag t-disp">Broken</span> promise not met</span><span><span class="tag t-repair">Under repair</span> a thread is fixing it</span><span><span class="tag t-rat">Ratified</span> passed 2/3 vote</span><span><span class="tag t-law">Real law tracked</span> enacted, outcomes measured</span></div></div></div>';return h;};
+
+function stepBar(){var h='<div class="steps">';STEPS.forEach(function(s,i){var n=i+1,done=n<S.step;h+='<button class="step'+(n===S.step?' on':'')+(done?' done':'')+'" data-step="'+n+'" data-go="thread"><span class="n">'+(done?'✓':n)+'</span><span style="font-weight:600;font-size:12.5px">'+s+'</span></button>';});return h+'</div>';}
+V.thread=function(m){var h='<div class="col" style="gap:12px"><div class="row"><div class="grow"><div class="eyebrow">Thread #SC-2291 · Healthcare · 1,284 contributors</div><h1>Site-Neutral Hospital Billing</h1></div>'+(m==='desktop'?ring(qDone(),8,48,5):'')+'</div>'+stepBar();
+h+=[null,stepBreakdown,stepClaims,stepFinish,stepStress,stepBill][S.step](m);return h+'</div>';};
+function stepBreakdown(m){var h='<div class="card hero"><div class="vis" style="align-items:center">'+sankey()+'</div><div class="pad col" style="justify-content:center"><div class="eyebrow">The story</div><div class="big num">'+door('sn158','$158B')+'</div><div class="muted">is the most the country could save in 10 years by paying the same price for the same outpatient visit — whether a hospital owns the clinic or not.</div></div></div>';
+h+='<div class="row"><h3 class="grow">Breakdown <span class="xs faint" style="font-weight:400">· split by AI, checked by 9 reviewers</span></h3><button class="btn sm" data-act="editbd">Edit breakdown</button></div><div class="'+(m==='desktop'?'grid2':'col')+'">';
+var g=[['Rules',[door('cfr419','42 CFR §419'),door('ssa1833','SSA §1833(t)(21)'),door('opps26','2026 OPPS rule'),door('fmap','Medicaid match')]],['People & parties',[door('patients','Patients'),door('rural','Rural hospitals'),door('seniors','Seniors'),door('employers','Employers'),door('trust','HI Trust Fund'),door('workers','Health workers')]],['Money',[door('hosp16','$1.6T hospital spend'),door('sn158','$158B 10-yr estimate'),door('cbo','CBO range')]],['Places & time',[door('ohio','Columbus, OH sample'),'All 50 states','3-yr phase-in','Next payment year']]];
+g.forEach(function(x){h+='<div class="card pad col"><div class="eyebrow">'+x[0]+'</div><div class="row wrap" style="gap:6px 12px">'+x[1].join('')+'</div></div>';});
+return h+'</div><div class="row"><span class="grow"></span><button class="btn pri" data-go="thread" data-step="2">Next: sort the claims '+ic('arrow',14)+'</button></div>';}
+function stepClaims(m){var e=evidence();var h='<div class="card pad row" style="gap:16px"><div class="grow"><div class="eyebrow">Evidence meter</div><div class="row" style="margin-top:6px"><div class="bar grow"><i style="width:'+e.pct+'%;background:#059669"></i></div><b class="num">'+e.pct+'%</b></div><div class="xs muted" style="margin-top:4px">'+e.ev+' of '+e.n+' claims count as evidence (Fact or Estimate). '+(e.n-e.lab)+' still unlabeled — try labeling them.</div></div></div>';
+h+='<div class="row wrap">';[['all','All'],['F','Fact'],['E','Estimate'],['O','Opinion'],['X','Experience'],['D','Disputed'],['none','Unlabeled']].forEach(function(f){h+='<button class="chip'+(S.cf===f[0]?' on':'')+'" data-act="cf" data-arg="'+f[0]+'">'+f[1]+'</button>';});h+='<span class="grow"></span><span class="xs faint">Tip: hover a card and press F / E / O / X / D</span></div><div class="col">';
+S.claims.filter(function(c){return S.cf==='all'||(S.cf==='none'?!c.lab:c.lab===S.cf);}).forEach(function(c){var L=c.lab?LBL[c.lab]:null;var ok=c.lab&&c.lab===c.truth;
+h+='<div class="card claim" data-claim="'+c.id+'" tabindex="0"><div class="row" style="align-items:flex-start"><div class="grow" style="font-size:14.5px">“'+c.txt+'”</div>'+(L?'<span class="tag '+L[1]+'">'+L[0]+'</span>':'<span class="tag" style="background:#F8FAFC;color:#94A3B8;border:1px dashed #CBD5E1">Unlabeled</span>')+'</div>'+(c.range&&c.lab==='E'?'<div class="small"><span class="faint">Range:</span> <b class="num">'+c.range+'</b></div>':'')+
+'<div class="row wrap"><div class="lblset">';['F','E','O','X','D'].forEach(function(k){h+='<button class="'+LBL[k][2]+(c.lab===k?' on':'')+'" data-act="label" data-arg="'+c.id+':'+k+'" title="'+LBL[k][0]+'">'+k+' · '+LBL[k][0]+'</button>';});
+h+='</div><span class="grow"></span><button class="btn ghost sm" data-act="srccheck" data-arg="'+c.id+'">Source check</button><button class="btn sm" data-act="challenge" data-arg="'+c.id+'">Challenge with better source</button></div>';
+if(S.expanded[c.id])h+='<div class="small" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px"><span class="rel" style="color:'+REL[c.rel]+'"><span class="dot" style="background:'+REL[c.rel]+'"></span>'+c.rel+'</span> · '+c.src+'<br>'+c.note+(c.lab?(ok?' <b style="color:#059669">Reviewers agree with your label.</b>':' <b style="color:#B45309">Reviewers lean “'+LBL[c.truth][0]+'”.</b>'):'')+'</div>';
+if(S.chall[c.id])h+='<div class="small" style="background:#EEF2FF;border-radius:8px;padding:8px 10px">Challenge filed with your source. It goes to 3 reviewers from different leanings; the claim keeps its label until they finish. <span class="faint">Avg 26 h.</span></div>';
+h+='</div>';});
+return h+'</div><div class="row"><span class="grow"></span><button class="btn pri" data-go="thread" data-step="3">Next: finish it '+ic('arrow',14)+'</button></div>';}
+function stepFinish(m){var c=calc();var h='<div class="'+(m==='desktop'?'grid2':'col')+'" style="align-items:start"><div class="card"><div class="pad row" style="gap:14px;border-bottom:1px solid #E2E8F0">'+ring(qDone(),8,60,6)+'<div><h2>Finish it to the end</h2><div class="small muted">No bill leaves the thread until all 8 are answered.</div></div></div>';
+S.qs.forEach(function(q,i){h+='<div class="check" data-act="q" data-arg="'+i+'"><span class="cb'+(q.d?' on':'')+'">'+(q.d?'<span style="color:#fff">'+ic('check',12)+'</span>':'')+'</span><div class="grow"><div style="font-weight:600">'+(i+1)+'. '+q.q+(q.hard?' <span class="tag t-est">10-yr view</span>':'')+'</div><div class="small muted">'+q.a+'</div></div></div>';});
+h+='</div><div class="card pad col"><div class="eyebrow">Calculator · try the knobs</div><div><div class="row small"><span class="grow">Phase-in length</span><b class="num" id="phv">'+S.phase+' yr</b></div><input type="range" min="1" max="5" value="'+S.phase+'" data-input="phase"></div><div><div class="row small"><span class="grow">Exempt hospitals under</span><b class="num" id="bdv">'+(S.beds?S.beds+' beds':'none')+'</b></div><input type="range" min="0" max="100" step="10" value="'+S.beds+'" data-input="beds"></div>';
+h+='<div class="grid2" style="gap:8px"><div class="card pad" style="box-shadow:none"><div class="xs muted">10-yr federal savings</div><div class="num" style="font-size:20px;font-weight:700" id="calcR">$'+c.lo.toFixed(0)+'–'+c.hi.toFixed(0)+'B</div><div class="xs"><span class="tag t-est">Estimate</span></div></div><div class="card pad" style="box-shadow:none"><div class="xs muted">Patients keep (coinsurance)</div><div class="num" style="font-size:20px;font-weight:700" id="calcP">$'+c.res.toFixed(0)+'B</div><div class="xs faint" id="calcH">'+(c.hosp?c.hosp+' hospitals exempt':'no exemptions')+'</div></div></div><div id="tenyr">'+tenYear(c)+'</div><div class="xs faint">Dark = low estimate, light = high. Bars ramp with the phase-in. Where the money goes when it runs out: savings flow to the '+door('trust','HI Trust Fund')+'.</div><button class="btn" data-act="applycalc">Save these settings to the thread</button></div></div>';
+return h+'<div class="row"><span class="grow"></span><button class="btn pri" data-go="thread" data-step="4">Next: stress test '+ic('arrow',14)+'</button></div>';}
+function stepStress(m){var P=[['rural','Rural hospitals','Could be hurt','t-disp','Lose ~$9B/10 yr in outpatient revenue; exposure concentrated in 220 small sites.'],['patients','Patients','Gains','t-real','Pay ~$29B less coinsurance over 10 years for the same visits.'],['trust','Medicare Trust Fund','Gains','t-real','Savings extend solvency an estimated 4–7 months.'],['workers','Health workers','Unclear','t-op','Jobs may move to physician offices rather than disappear.']];
+var h='<div class="'+(m==='desktop'?'grid2':'col')+'">';P.forEach(function(p){h+='<div class="card party"><div class="row">'+door(p[0],'<b>'+p[1]+'</b>')+'<span class="grow"></span><span class="tag '+p[3]+'">'+p[2]+'</span></div><div class="small muted">'+p[4]+'</div></div>';});
+h+='</div><div class="card pad col"><div class="row"><div class="grow"><div class="eyebrow">The other side, in its best form</div><div class="xs faint">Mediated summary of 212 responses from people who oppose this. No direct replies, no shouting.</div></div></div><div style="font-size:14.5px">“Rural and safety-net hospitals use outpatient margins to keep emergency rooms open. A flat rate ignores standby costs that offices don’t carry. Phase it in, protect the smallest hospitals, and measure closures.”</div>'+
+'<button class="btn sm" style="align-self:flex-start" data-act="raw">'+(S.raw?'Hide':'Show')+' raw answers behind this summary</button>';
+if(S.raw)h+='<div class="col small" style="gap:6px"><div class="bitem">“Our county ER runs at a loss. Clinic revenue is the only reason it’s open.” <span class="faint">— hospital CFO, verified role</span></div><div class="bitem">“Standby costs are real: 24/7 staff, codes, inspections.” <span class="faint">— nurse manager</span></div><div class="bitem">“Fine for big systems, not for 25-bed critical access hospitals.” <span class="faint">— rural resident</span></div><div class="xs faint">Showing 3 of 212 · sorted by reviewer agreement, not popularity</div></div>';
+h+='</div><div class="card pad col"><div class="eyebrow">Fixes to test</div>';[['Exempt rural hospitals under 50 beds + $12B transition fund','Branch B · Rural Safety-Net Carveout'],['Stretch phase-in to 5 years','Branch C · 5-Year Phase-In'],['Require site-of-service price disclosure','Branch D · Price Disclosure']].forEach(function(f){var has=S.branches.indexOf(f[1])>=0;h+='<div class="row" style="border-top:1px solid #EEF2F7;padding-top:8px"><span class="grow">'+f[0]+'</span>'+(has?'<span class="tag t-real">'+ic('branch',12)+' '+f[1].split(' · ')[0]+' exists</span>':'<button class="btn sm" data-act="spawn" data-arg="'+f[1]+'">'+ic('branch',13)+' Spawn branch</button>')+'</div>';});
+return h+'</div><div class="row"><span class="grow"></span><button class="btn pri" data-go="thread" data-step="5">Next: the bill '+ic('arrow',14)+'</button></div>';}
+
+function stepBill(m){var bi=S.branch==='main'?0:1;var F=fiscalCol(bi);var allRead=S.read.summary&&S.read.fiscal&&S.read.stress;
+var h='<div class="row wrap"><div class="seg lt"><button class="'+(S.branch==='main'?'on':'')+'" data-act="branch" data-arg="main">Main bill</button><button class="'+(S.branch==='b'?'on':'')+'" data-act="branch" data-arg="b">Branch B · Rural</button></div><span class="grow"></span><div class="seg lt"><button class="'+(S.billView==='plain'?'on':'')+'" data-act="bv" data-arg="plain">Plain words</button><button class="'+(S.billView==='legal'?'on':'')+'" data-act="bv" data-arg="legal">Legal text</button></div></div>';
+h+='<div class="card pad col"><div class="row wrap"><h2 class="grow">'+(bi?door('billb','Branch B · Rural Safety-Net Carveout'):door('billmain','Site-Neutral Payment Act'))+'</h2><span class="tag t-real">'+ic('shield',12)+' Law Check: no constitutional conflicts</span><span class="tag t-est">1 statutory overlap: '+door('ssa1833','§1833(t)(21)')+'</span></div>';
+if(S.billView==='plain'){h+='<ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>Medicare pays the <b>same rate</b> for the same outpatient service, whether a hospital-owned clinic or a doctor’s office does it.</li><li>Starts next payment year and phases in over <b>'+S.phase+' years</b>.</li>'+(bi?'<li><b>Rural hospitals under 50 beds are exempt</b>, and a <b>$12B transition fund</b> helps them adjust.</li>':'')+'<li>Patients’ coinsurance drops with the lower rate.</li><li>Savings go to the '+door('trust','Medicare HI Trust Fund')+'. Results reviewed in year 4: clinic prices, rural closures, patient bills.</li></ol>';}
+else{h+='<div class="legal">SEC. 2. SITE-NEUTRAL PAYMENT FOR OUTPATIENT SERVICES.<br>(a) IN GENERAL.—Section 1833(t)(21) of the Social Security Act (42 U.S.C. 1395l(t)(21)) is amended—<br>(1) in subparagraph (B), by striking “<span class="diffdel">off-campus outpatient department of a provider</span>” and inserting “<span class="diffadd">any outpatient department of a provider, including an on-campus department</span>”;<br>(2) by adding at the end: “(F) PHASE-IN.—The Secretary shall phase in the payment under this paragraph over a period of '+S.phase+' years.”'+(bi?'<br>(b) <span class="diffadd">EXCEPTION.—Subsection (a) shall not apply to a rural hospital with fewer than 50 beds, as defined in section 1886(d)(2)(D).</span>':'')+'<br>(c) RULEMAKING.—Implemented through 42 CFR Part 419.</div>';}
+h+='</div><div class="card"><div class="pad row" style="padding-bottom:4px"><h3 class="grow">Branches · three diffs</h3><span class="xs faint">Main ↔ Branch B</span></div><div class="pad row" style="padding-top:6px">';[['text','Text diff'],['money','Money diff'],['contract','Contract diff']].forEach(function(d){h+='<button class="chip'+(S.diff===d[0]?' on':'')+'" data-act="diff" data-arg="'+d[0]+'">'+d[1]+'</button>';});h+='</div><div class="pad" style="padding-top:0">';
+if(S.diff==='text')h+='<div class="small legal">(b) <span class="diffadd">EXCEPTION.—Subsection (a) shall not apply to a rural hospital with fewer than 50 beds.</span><br>(d) <span class="diffadd">TRANSITION FUND.—There is appropriated $12,000,000,000 for fiscal years 1–5.</span><br>(e) REVIEW.—Not later than <span class="diffdel">5 years</span> <span class="diffadd">4 years</span> after enactment.</div>';
+else if(S.diff==='money')h+='<table class="t"><tr><th>Line</th><th class="r">Main</th><th class="r">Branch B</th><th class="r">Δ</th></tr><tr><td>Net federal savings</td><td class="r num">$'+(-fiscalCol(0).net)+'B</td><td class="r num">$'+(-fiscalCol(1).net)+'B</td><td class="r num" style="color:#BE5B6E">−$'+(fiscalCol(1).net-fiscalCol(0).net)+'B</td></tr><tr><td>Rural hospital revenue</td><td class="r num">−$9B</td><td class="r num">−$1B</td><td class="r num" style="color:#059669">+$8B</td></tr><tr><td>Shift to commercial payers</td><td class="r num">$18B</td><td class="r num">$11B</td><td class="r num">−$7B</td></tr></table>';
+else h+='<div class="col small"><div class="row"><span class="tag t-repair">Under repair</span>→<span class="tag t-repair">Under repair</span><span class="grow">Same price for the same care</span><span class="faint">no change</span></div><div class="row"><span class="tag t-disp">At risk</span>→<span class="tag t-real">Protected</span><span class="grow">Rural ER access within 35 miles</span><span style="color:#059669">improves</span></div><div class="row"><span class="tag t-real">Kept</span>→<span class="tag t-est">Weaker</span><span class="grow">Every dollar saved goes to the Trust Fund</span><span style="color:#B45309">$12B redirected</span></div></div>';
+h+='</div></div>';
+h+='<div class="card"><div class="pad row wrap" style="padding-bottom:4px"><div class="grow"><h3>Fiscal Review Engine · 10-year</h3><div class="xs muted">Every line must carry a tag.</div></div><span class="tag t-shift">Rule: Shifts are never counted as savings</span></div><table class="t"><thead><tr><th>Line</th><th>Tag</th><th class="r">10-yr</th></tr></thead><tbody>';
+FISCAL.forEach(function(f){var v=f.v[bi];if(!v)return;h+='<tr'+(f.tag==='Shift'?' style="color:#64748B"':'')+'><td>'+f.l+'</td><td><span class="tag '+TAGC[f.tag]+'">'+f.tag+'</span></td><td class="r num">'+fmtB(v)+(f.tag==='Shift'?' <span class="xs">(excluded)</span>':'')+'</td></tr>';});
+h+='<tr><td><b>Net federal savings</b></td><td></td><td class="r num"><b>$'+(-F.net)+'B</b></td></tr><tr><td>Residents’ share · lower coinsurance</td><td><span class="tag t-real">To residents</span></td><td class="r num">$29B</td></tr><tr><td>'+door('cbo','CBO comparison')+'</td><td class="xs faint">official-style</td><td class="r num">$'+(bi?'104':'117')+'–'+(bi?'128':'141')+'B</td></tr></tbody></table></div>';
+h+='<div class="card pad col"><div class="row wrap"><h3 class="grow">2/3 merge vote · '+(bi?'Branch B into main':'Main bill')+'</h3><span class="tag t-law">'+ic('shield',12)+' US-verified citizen · no personal data shared</span></div><div class="small muted">Read before you vote. Your ballot unlocks after all three.</div><div class="'+(m==='desktop'?'grid3':'col')+'" style="gap:8px">';
+[['summary','Plain-words summary'],['fiscal','Fiscal score'],['stress','Stress test']].forEach(function(g){var ok=S.read[g[0]];h+='<div class="gate'+(ok?' ok':'')+'" data-act="read" data-arg="'+g[0]+'"><span class="cb'+(ok?' on':'')+'">'+(ok?'<span style="color:#fff">'+ic('check',12)+'</span>':'')+'</span><span class="small" style="font-weight:600">'+g[1]+'</span></div>';});
+h+='</div>';
+if(!allRead)h+='<div class="empty">'+ic('lock',14)+' Secret ballot locked · '+(['summary','fiscal','stress'].filter(function(k){return S.read[k];}).length)+'/3 read</div>';
+else if(!S.vote)h+='<div class="row wrap"><button class="btn ind" data-act="vote" data-arg="Yes">Yes</button><button class="btn" data-act="vote" data-arg="No">No</button><span class="grow"></span><span class="small muted">or rank:</span><button class="btn sm" data-act="rankswap">1. '+(S.rank[0]==='main'?'Main':'Branch B')+' · 2. '+(S.rank[1]==='main'?'Main':'Branch B')+' ⇅</button><button class="btn sm" data-act="vote" data-arg="Ranked">Cast ranked</button></div>';
+else h+='<div class="row small" style="background:#ECFDF5;border-radius:8px;padding:8px 10px;color:#065F46">'+ic('lock',14)+' Ballot sealed ('+S.vote+'). Receipt #'+'7F3-K21 lets you check it was counted, not how you voted. <button class="btn sm" data-act="unvote" style="margin-left:auto">Change vote</button></div>';
+var pct=S.vote==='Yes'?69.1:S.vote==='No'?68.9:69;h+='<div><div class="row small"><span class="grow">Public tally · 41,822 ballots</span><b class="num">'+pct+'% yes</b></div><div class="tally" style="margin-top:6px"><i style="width:'+pct+'%"></i><span class="th" style="left:66.7%"></span></div><div class="row xs faint" style="margin-top:4px"><span class="grow">Closes in 3 days</span><span>Threshold 66.7%</span></div></div></div>';
+return h;}
+
+V.map=function(m){var foc=S.mapFocus,L=S.layers;var visible=function(n){if(n.ty==='money'&&!L.money)return false;if(n.ty==='rule'&&!L.law)return false;if(n.ty==='party'&&!L.people)return false;if(foc==='my'&&MYNODES.indexOf(n.id)<0)return false;if(foc==='topic'&&(n.id==='t_tax'||n.id==='m_top1'||n.id==='t_house'))return false;return true;};
+var byId={};NODES.forEach(function(n){byId[n.id]=n;});var nb={};if(S.mapSel){EDGES.forEach(function(e){if(e[0]===S.mapSel)nb[e[1]]=1;if(e[1]===S.mapSel)nb[e[0]]=1;});nb[S.mapSel]=1;}
+var svg='<svg class="mapsvg" viewBox="0 0 760 460" style="'+(m==='phone'?'width:680px;max-width:none':'')+'">';
+EDGES.forEach(function(e){var a=byId[e[0]],b=byId[e[1]];if(!visible(a)||!visible(b))return;var hl=S.mapSel&&(e[0]===S.mapSel||e[1]===S.mapSel);svg+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(hl?'#4F46E5':'#CBD5E1')+'" stroke-width="'+(hl?2:1.2)+'" opacity="'+(S.mapSel&&!hl?.35:1)+'"/>';});
+NODES.forEach(function(n){if(!visible(n))return;var dim=S.mapSel&&!nb[n.id];var r=n.ty==='topic'?14:n.ty==='bill'?11:8;var mine=MYNODES.indexOf(n.id)>=0;svg+='<g class="nd" data-node="'+n.id+'" opacity="'+(dim?.25:1)+'"><circle cx="'+n.x+'" cy="'+n.y+'" r="'+r+'" fill="'+(n.ty==='topic'?'#0F172A':'#fff')+'" stroke="'+TYC[n.ty]+'" stroke-width="'+(S.mapSel===n.id?3.5:2)+'"/>'+(mine&&foc!=='my'?'<circle cx="'+(n.x+r)+'" cy="'+(n.y-r)+'" r="3.5" fill="#4F46E5"/>':'')+'<text x="'+n.x+'" y="'+(n.y+r+13)+'" text-anchor="middle" font-size="11.5" fill="#0F172A" font-weight="'+(n.ty==='topic'?700:500)+'">'+n.l+'</text></g>';});
+svg+='</svg>';
+var h='<div class="col" style="gap:12px"><div><div class="eyebrow">The Map · living civic graph</div><h1>How it all connects</h1></div><div class="row wrap"><div class="seg lt">';[['my','My Map'],['community','Community Map'],['topic','Topic Map · Healthcare']].forEach(function(f){h+='<button class="'+(foc===f[0]?'on':'')+'" data-act="mapfocus" data-arg="'+f[0]+'">'+f[1]+'</button>';});
+h+='</div><span class="grow"></span>';[['money','Money'],['law','Law'],['people','People']].forEach(function(l){h+='<button class="chip'+(L[l[0]]?' on':'')+'" data-act="layer" data-arg="'+l[0]+'">'+l[1]+'</button>';});h+='</div><div style="overflow:auto;border-radius:12px">'+svg+'</div>'+(m==='phone'?'<div class="xs faint">Swipe sideways to pan the graph</div>':'');
+h+='<div class="row wrap xs muted" style="gap:12px">';Object.keys(TYC).forEach(function(t){h+='<span class="row" style="gap:4px"><span class="dot" style="background:'+TYC[t]+'"></span>'+t+'</span>';});h+='<span class="row" style="gap:4px"><span class="dot" style="background:#4F46E5"></span>on your board</span><span class="grow"></span>'+(S.mapSel?'<button class="btn sm" data-act="mapclear">Clear focus</button>':'<span>Click a node to focus its neighborhood</span>')+'</div></div>';return h;};
+
+V.me=function(m){var lanes=['Reviewed','Needs research','Dig deeper','Experience'];var h='<div class="col" style="gap:14px"><div class="row"><div style="width:44px;height:44px;border-radius:50%;background:#E0E7FF;display:grid;place-items:center;font-weight:700;color:#4F46E5">S</div><div class="grow"><h2>Sam R.</h2><div class="xs muted">Member since year 2 · '+ic('shield',11)+' US-verified</div></div></div>';
+h+='<div class="card pad col"><div class="eyebrow">Impact record</div><div class="grid3" style="grid-template-columns:repeat(3,1fr)"><div><div class="num" style="font-size:22px;font-weight:700">6</div><div class="xs muted">facts cited</div></div><div><div class="num" style="font-size:22px;font-weight:700">2</div><div class="xs muted">bills using them</div></div><div><div class="num" style="font-size:22px;font-weight:700">$4.2B</div><div class="xs muted">score shifted</div></div></div><div class="xs faint">No followers, no likes. Only what your work changed.</div></div>';
+h+='<div class="card pad col"><div class="row"><div class="eyebrow grow">Brainstorm board</div><span class="xs faint">'+S.board.length+' items</span></div>';lanes.forEach(function(l){var it=S.board.filter(function(b){return b.lane===l;});h+='<div><div class="xs muted" style="font-weight:600;margin:4px 0">'+l+' · '+it.length+'</div>';it.forEach(function(b){h+='<div class="bitem row'+(S.fresh===b.id?' newflash':'')+'"><span class="grow">'+(b.k?door(b.k,b.t):b.t)+'</span><button class="btn ghost sm" data-act="lane" data-arg="'+b.id+'" title="Move lane">'+ic('chev',12)+'</button></div>';});h+='</div>';});h+='</div>';
+h+='<div class="card pad col"><div class="row"><div class="grow"><div class="eyebrow">Private lens</div><div class="small muted">Tint the app with your own priorities. Only you see it; it never changes scores.</div></div><button class="chip'+(S.lens?' on':'')+'" data-act="lens">'+(S.lens?'On':'Off')+'</button></div></div>';
+h+='<div class="card pad col"><div class="eyebrow">Roles</div><div class="row wrap"><span class="chip">Researcher · L3</span><span class="chip">Claim reviewer</span><span class="chip">Healthcare group</span><span class="chip faint">Bill steward · locked until 10 merges</span></div></div>';
+h+='<div class="card pad col"><div class="row"><div class="eyebrow grow">Daily time limit</div><b class="num small">'+S.minutes+' / '+S.limit+' min</b></div><div class="bar"><i style="width:'+(S.minutes/S.limit*100)+'%;background:#94A3B8"></i></div><div class="row"><span class="xs faint grow">A gentle stop screen, not a lockout. No streaks.</span><button class="btn sm" data-act="limit">'+(S.limit===45?'Set 30 min':'Set 45 min')+'</button></div></div></div>';return h;};
+
+/* ---------- shells ---------- */
+function screenHTML(m){var s=S.screen;return '<div class="m-'+m+'">'+(V[s]||V.today)(m)+'</div>';}
+function contextPane(){var h='<div class="col" style="gap:14px"><div class="eyebrow">Live context</div>';
+if(S.screen==='thread'){h+='<div class="card pad col" style="box-shadow:none"><div class="row">'+ring(qDone(),8,44,5)+'<div><b>Site-Neutral Billing</b><div class="xs muted">Step '+S.step+' of 5 · '+STEPS[S.step-1]+'</div></div></div></div><div><div class="xs muted" style="font-weight:600;margin-bottom:6px">Branches</div>';S.branches.forEach(function(b){h+='<div class="bitem row">'+ic('branch',13)+'<span class="grow">'+b+'</span></div>';});h+='<div class="bitem row" style="background:#F8FAFC">'+ic('branch',13)+'<span class="grow"><b>main</b></span></div></div>';}
+else{h+='<div class="card pad col" style="box-shadow:none"><div class="small">14 people are working on the '+door('opps26','2026 OPPS')+' quest right now.</div><div class="small">'+door('billb','Branch B')+' is 2.3 pts above the vote threshold.</div></div>';}
+h+='<div><div class="xs muted" style="font-weight:600;margin-bottom:6px">Source reliability</div><div class="col small" style="gap:4px"><span class="rel" style="color:#059669"><span class="dot" style="background:#059669"></span>High · primary record or official data</span><span class="rel" style="color:#B45309"><span class="dot" style="background:#B45309"></span>Medium · model or reviewed sample</span><span class="rel" style="color:#BE5B6E"><span class="dot" style="background:#BE5B6E"></span>Low · single or contested source</span></div></div><div class="empty">Click any underlined name, number, rule or place to peek here.</div></div>';return h;}
+function desktop(){var navs=[['today','Today'],['explore','Explore'],['thread','Thread Studio'],['bill','Bill & Score'],['map','Map'],['me','Me']];var cur=S.screen==='thread'&&S.step===5?'bill':S.screen;
+var h='<div class="desk"><div class="dtop"><div class="logo"><span class="mk"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="4" height="10" fill="#fff"/><rect x="7" y="4" width="4" height="7" fill="#A5B4FC"/></svg></span>Social Contract</div><div class="nav">';
+navs.forEach(function(n){h+='<button class="'+(cur===n[0]?'on':'')+'" data-go="'+n[0]+'">'+n[1]+'</button>';});
+h+='</div><div class="search" data-act="cmd">'+ic('search',14)+'<span class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Search threads, facts, rules, dollars…</span><span class="kbd">⌘K</span></div><span class="grow"></span><div class="impactpill" data-go="me"><span class="dot" style="background:#059669"></span><span class="num">6 facts · 2 bills · $4.2B</span></div><button class="btn pri" data-act="cap">'+ic('plus',14)+'Capture</button></div>';
+h+='<aside class="lrail"><div class="sec"><div class="eyebrow" style="margin-bottom:8px">Session trail</div><div class="trail">';S.trail.forEach(function(t){h+='<span>'+t+'</span>';});h+='</div></div><div class="sec"><div class="eyebrow" style="margin-bottom:6px">Open threads</div>';
+THREADS.slice(0,4).forEach(function(t,i){h+='<div class="item'+(i===0&&S.screen==='thread'?' on':'')+'" data-act="thread" data-arg="'+t.id+'">'+ring(i===0?qDone():t.ring,8,22,3).replace(/<text[^>]*>[^<]*<\/text>/,'')+'<span class="grow" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+t.t+'</span></div>';});
+h+='</div><div class="sec"><div class="eyebrow" style="margin-bottom:6px">Research groups</div><div class="item">'+ic('me',14)+'Healthcare costs <span class="faint xs">· 38</span></div><div class="item">'+ic('me',14)+'Ohio rural health <span class="faint xs">· 12</span></div><div class="item">'+ic('me',14)+'Tax simplification <span class="faint xs">· 54</span></div></div><div class="calm">'+ic('clock',13)+S.minutes+' of '+S.limit+' min today</div></aside>';
+h+='<main class="center" id="scroller">'+screenHTML('desktop')+'</main><aside class="rpane">'+(S.peek?'<div class="card pad">'+peekHTML(S.peek,'desktop')+'</div>':contextPane())+'</aside>';
+h+='<div class="drawer"><div class="dh" data-act="drawer">'+ic('board',14)+'<b>Brainstorm board</b><span class="faint">'+S.board.length+' items · Reviewed / Needs research / Dig deeper / Experience</span><span class="grow"></span><span class="faint">'+(S.drawer?'Collapse ▾':'Expand ▴')+'</span></div>';
+if(S.drawer){h+='<div class="db">';['Reviewed','Needs research','Dig deeper','Experience'].forEach(function(l){h+='<div class="lane"><h4>'+l+'</h4>';S.board.filter(function(b){return b.lane===l;}).forEach(function(b){h+='<div class="bitem row'+(S.fresh===b.id?' newflash':'')+'"><span class="grow">'+(b.k?door(b.k,b.t):b.t)+'</span><button class="btn ghost sm" data-act="lane" data-arg="'+b.id+'" title="Move to next lane">'+ic('chev',12)+'</button></div>';});h+='</div>';});h+='</div>';}
+h+='</div>'+modals('desktop')+'</div>';return h;}
+function phone(){var tabs=[['today','Today','today'],['explore','Explore','explore'],['cap','Capture','plus'],['map','Map','map'],['me','Me','me']];var inThread=S.screen==='thread';
+var h='<div class="phonewrap"><div class="sidenote"><div class="card"><div class="eyebrow">Phone view</div><p style="margin:6px 0 0">Same live state as Desktop — label a claim or add a fact here, then flip the switch above.</p><p class="xs faint">Peek cards open as half-height sheets. Capture is the center tab.</p></div></div><div class="phone"><div class="screen inphone"><div class="status"><span>9:41</span><span>●●● ▮</span></div>';
+h+='<div class="phead">'+(inThread?'<button class="btn ghost sm" data-go="today">'+ic('back',16)+'</button><b class="grow" style="font-size:13px">Thread Studio</b>':'<div class="logo grow"><span class="mk"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="4" height="10" fill="#fff"/><rect x="7" y="4" width="4" height="7" fill="#A5B4FC"/></svg></span>Social Contract</div>')+'<button class="btn ghost sm" data-act="cmd" aria-label="Search">'+ic('search',17)+'</button><span class="impactpill" data-go="me" style="padding:3px 8px"><span class="dot" style="background:#059669"></span><span class="num xs">$4.2B</span></span></div>';
+h+='<div class="pscroll" id="scroller">'+screenHTML('phone')+'</div><nav class="tabbar">';
+tabs.forEach(function(t){if(t[0]==='cap'){h+='<button data-act="cap"><span class="cap">'+ic('plus',22)+'</span>Capture</button>';return;}var on=S.screen===t[0]||(t[0]==='today'&&inThread);h+='<button class="'+(on?'on':'')+'" data-go="'+t[0]+'">'+ic(t[2],21)+t[1]+'</button>';});
+h+='</nav>';
+if(S.peek)h+='<div class="sheetbg" data-act="closepeek"></div><div class="sheet"><div class="grab"></div>'+peekHTML(S.peek,'phone')+'</div>';
+h+=modals('phone')+'</div></div><div class="sidenote"><div class="card"><div class="eyebrow">Try</div><ol class="small" style="padding-left:16px;margin:6px 0 0"><li>Tap <b>$1.6T</b> → Add to board</li><li>Thread → Claims → label one</li><li>Finish → drag the calculator</li><li>Capture → type “facility fee”</li><li>Bill → read 3 gates → vote</li></ol></div></div></div>';return h;}
+
+/* ---------- modals ---------- */
+var CMDIDX=null;function cmdIndex(){if(CMDIDX)return CMDIDX;var a=[];
+[['Go to Today','today'],['Open Explore','explore'],['Open Thread Studio','thread'],['Open fiscal score','bill'],['Go to map','map'],['Open my brainstorm board','me']].forEach(function(x){a.push({g:'Actions',t:x[0],go:x[1]});});
+a.push({g:'Actions',t:'New capture',act:'cap'});
+THREADS.forEach(function(t){a.push({g:'Threads',t:t.t,sub:t.topic+' · #'+t.id,th:t.id});});
+Object.keys(PEEK).forEach(function(k){var p=PEEK[k];a.push({g:p.type==='Money'?'Dollars':p.type==='Rule'?'Rules':p.type==='Bill'?'Bills':'Facts, parties & places',t:p.t,sub:p.src,peek:k});});
+CLAIMS0.forEach(function(c){a.push({g:'Claims',t:c.txt.replace(/<[^>]+>/g,''),sub:LBL[c.truth][0],claim:1});});
+return CMDIDX=a;}
+function cmdResults(q){q=(q||'').toLowerCase().trim();var r=cmdIndex().filter(function(x){return !q||(x.t+' '+(x.sub||'')+' '+x.g).toLowerCase().indexOf(q)>=0;});return r.slice(0,14);}
+function cmdList(){var r=cmdResults(S.cmdq);if(!r.length)return '<div class="empty" style="margin:8px">Nothing yet for “'+esc(S.cmdq)+'”. <a class="door" data-act="capfromcmd">Start a capture</a></div>';var h='',g='';r.forEach(function(x,i){if(x.g!==g){g=x.g;h+='<div class="grp">'+g+'</div>';}h+='<div class="ci'+(i===S.cmdi?' sel':'')+'" data-act="cmdpick" data-arg="'+i+'"><span class="faint">'+ic(x.go||x.act?'arrow':x.th?'thread':x.peek?'open':'today',14)+'</span><span class="grow">'+x.t+'</span><span class="xs faint">'+(x.sub||'')+'</span></div>';});return h;}
+function dupHTML(t){t=(t||'').toLowerCase();var words=t.split(/[^a-z0-9]+/).filter(function(w){return w.length>3;});if(!words.length)return '<div class="xs faint">Start typing — we’ll check whether this has been pulled before.</div>';
+var hits=THREADS.map(function(th){var s=0;var tt=(th.t+' '+th.topic).toLowerCase();words.forEach(function(w){if(tt.indexOf(w)>=0||(w.indexOf('fee')>=0&&tt.indexOf('fee')>=0)||(w==='hospital'&&tt.indexOf('hospital')>=0)||(w==='bill'&&tt.indexOf('billing')>=0))s++;});return {th:th,s:s};}).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;}).slice(0,3);
+if(!hits.length)return '<div class="xs" style="color:#059669">'+ic('check',12)+' Looks new — no existing thread matches.</div>';var h='<div class="xs" style="color:#B45309;font-weight:600">Has this been pulled before? '+hits.length+' possible match'+(hits.length>1?'es':'')+'</div>';hits.forEach(function(x){h+='<div class="bitem row"><span class="grow"><b>'+x.th.t+'</b> <span class="faint">#'+x.th.id+' · '+x.th.n+'</span></span><button class="btn sm" data-act="capjoin" data-arg="'+x.th.id+'">Join</button></div>';});return h;}
+function modals(m){var h='';if(S.cmd){h+='<div class="modalbg" data-act="closemodal"><div class="modal" data-stop="1"><input class="cmdin" id="cmdin" placeholder="Search everything or type a command…" value="'+esc(S.cmdq)+'" autocomplete="off"><div class="cmdres" id="cmdres">'+cmdList()+'</div><div class="row xs faint" style="padding:8px 14px;border-top:1px solid #E2E8F0"><span>↑↓ to move · Enter to open · Esc to close</span></div></div></div>';}
+if(S.cap){h+='<div class="modalbg" data-act="closemodal"><div class="modal" data-stop="1"><div class="pad row" style="border-bottom:1px solid #E2E8F0"><h2 class="grow">Capture</h2><button class="btn ghost sm" data-act="closemodal">'+ic('x',16)+'</button></div><div class="pad col"><div class="seg lt" style="align-self:flex-start">';
+[['type','Type','type'],['speak','Speak','mic'],['photo','Photo','cam']].forEach(function(x){h+='<button class="'+(S.capMode===x[0]?'on':'')+'" data-act="capmode" data-arg="'+x[0]+'">'+x[1]+'</button>';});h+='</div>';
+if(S.capMode==='type')h+='<textarea class="ta" id="capta" placeholder="What did you notice? e.g. My hospital bill had a $412 facility fee for a 10-minute visit">'+esc(S.capText)+'</textarea>';
+else if(S.capMode==='speak')h+='<div class="card pad col" style="align-items:center;box-shadow:none"><button class="btn '+(S.capSpoke?'':'ind')+'" data-act="speak" style="border-radius:999px;padding:12px 16px">'+ic('mic',18)+(S.capSpoke?'Recorded · tap to redo':'Tap to speak (simulated)')+'</button><div class="small muted" style="text-align:center">'+(S.capSpoke?'“'+esc(S.capText)+'”':'Audio is transcribed on-device, then deleted.')+'</div></div>';
+else{h+='<div class="card pad col" style="box-shadow:none">'+(S.capPhoto?'<svg viewBox="0 0 300 170" width="100%" height="170"><rect x="1" y="1" width="298" height="168" rx="6" fill="#fff" stroke="#CBD5E1"/><rect x="14" y="14" width="120" height="10" rx="2" fill="#0F172A"/><rect x="14" y="30" width="90" height="8" rx="2" fill="#0F172A"/><text x="140" y="23" font-size="9" fill="#BE5B6E">name & address redacted</text><text x="14" y="62" font-size="10" fill="#475569">Clinic visit, level 3 (G0463)</text><text x="250" y="62" font-size="10" fill="#0F172A" text-anchor="end">$412.00</text><rect x="10" y="50" width="252" height="18" rx="3" fill="none" stroke="#4F46E5"/><text x="14" y="82" font-size="10" fill="#475569">Professional fee</text><text x="250" y="82" font-size="10" text-anchor="end" fill="#0F172A">$138.00</text><rect x="14" y="98" width="60" height="8" rx="2" fill="#0F172A"/><text x="80" y="105" font-size="9" fill="#BE5B6E">member ID redacted</text><text x="14" y="150" font-size="9" fill="#94A3B8">Detected: facility fee · hospital-owned clinic · Ohio</text></svg><div class="xs" style="color:#059669">'+ic('shield',12)+' 3 personal fields redacted before upload. Only amounts and codes are kept.</div>':'<button class="btn" data-act="photo" style="align-self:center;padding:20px 24px">'+ic('cam',18)+' Photo of a bill or letter (simulated)</button>')+'</div>';}
+h+='<div class="card pad col" style="box-shadow:none;background:#F8FAFC" id="dup">'+dupHTML(S.capText)+'</div><div class="row"><span class="xs faint grow">Private until you publish. Kept on your board either way.</span><button class="btn pri" data-act="capsave">Save to board</button></div></div></div></div>';}
+return h;}
+
+/* ---------- render ---------- */
+var lastKey='';
+function render(){var sc=document.getElementById('scroller');var key=S.device+'|'+S.screen+'|'+S.step;var top=(sc&&key===lastKey)?sc.scrollTop:0;
+root.innerHTML=S.device==='desktop'?desktop():phone();
+var ns=document.getElementById('scroller');if(ns)ns.scrollTop=top;lastKey=key;
+document.querySelectorAll('#devseg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-dev')===S.device);});
+if(S.cmd){var ci=document.getElementById('cmdin');if(ci){ci.focus();ci.setSelectionRange(ci.value.length,ci.value.length);}}
+if(S.cap&&S.capMode==='type'){var ta=document.getElementById('capta');if(ta&&document.activeElement!==ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}}
+S.fresh=null;save();}
+function updCalc(){var c=calc();var set=function(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v;};set('phv',S.phase+' yr');set('bdv',S.beds?S.beds+' beds':'none');set('calcR','$'+c.lo.toFixed(0)+'–'+c.hi.toFixed(0)+'B');set('calcP','$'+c.res.toFixed(0)+'B');set('calcH',c.hosp?c.hosp+' hospitals exempt':'no exemptions');set('tenyr',tenYear(c));}
+function addBoard(k,t,lane){var id='n'+Date.now();S.board.push({id:id,t:t,lane:lane||'Needs research',k:k});S.fresh=id;S.session++;if(S.device==='desktop')S.drawer=true;}
+function peekOpen(k){var p=PEEK[k];S.peek=S.device==='desktop'?k:null;if(p.type==='Bill'){go('bill');}else if(k==='top1'||k==='zoning'||k==='insulin'){go('explore');}else{go('thread',1);}if(S.device==='desktop')S.peek=k;}
+function cmdPick(x){S.cmd=false;S.cmdq='';if(x.go)go(x.go);else if(x.act==='cap')S.cap=true;else if(x.th){if(x.th==='SC-2291')go('thread',1);else toast('#'+x.th+' opens in a later version — v1 deep-dives #SC-2291');}else if(x.peek)S.peek=x.peek;else if(x.claim){go('thread',2);}}
+var ACT={
+reset:function(){S=fresh();try{sessionStorage.removeItem('sc_v1');}catch(e){}toast('Demo reset');},
+closepeek:function(){S.peek=null;},
+peekopen:function(a){peekOpen(a);},
+peekmap:function(a){var p=PEEK[a];go('map');S.mapSel=p.node;S.mapFocus='community';if(S.device==='phone')S.peek=null;},
+addboard:function(a){if(S.board.some(function(b){return b.k===a;})){toast('Already on your board');return;}addBoard(a,PEEK[a].t);toast('Added to your board · Needs research');},
+brief:function(a){S.brief=(S.brief+Number(a)+5)%5;},briefsel:function(a){S.brief=Number(a);},
+reveal:function(){S.revealed=true;S.session++;},unreveal:function(){S.revealed=false;},
+topic:function(a){if(a==='Healthcare')go('thread',1);else if(a==='Taxes')S.peek='top1';else if(a==='Housing')S.peek='zoning';else toast(a+' topic page lands once the design is approved');if(S.device==='phone'&&S.peek){}},
+gridrow:function(a){if(a==='SC-2291')go('thread',1);else toast('#'+a+' opens in a later version — v1 deep-dives #SC-2291');},
+thread:function(a){ACT.gridrow(a);},
+editbd:function(){toast('Edit proposals go to 3 reviewers before they change the breakdown');},
+cf:function(a){S.cf=a;},
+label:function(a){var p=a.split(':');var c=S.claims.filter(function(x){return x.id===p[0];})[0];c.lab=c.lab===p[1]?null:p[1];S.expanded[c.id]=true;if(c.lab)S.session++;},
+srccheck:function(a){S.expanded[a]=!S.expanded[a];},
+challenge:function(a){S.chall[a]=true;toast('Challenge filed · 3 cross-leaning reviewers');},
+q:function(a){var q=S.qs[Number(a)];q.d=!q.d;if(q.d)S.session++;},
+applycalc:function(){toast('Saved: '+S.phase+'-yr phase-in, '+(S.beds?'exempt under '+S.beds+' beds':'no exemption'));S.session++;},
+raw:function(){S.raw=!S.raw;},
+spawn:function(a){S.branches.push(a);S.session++;toast(a+' created');},
+branch:function(a){S.branch=a;},bv:function(a){S.billView=a;},diff:function(a){S.diff=a;},
+read:function(a){S.read[a]=true;var msg={summary:'Summary read',fiscal:'Fiscal score read',stress:'Stress test read'};toast(msg[a]);},
+vote:function(a){S.vote=a;S.session++;toast('Ballot sealed');},unvote:function(){S.vote=null;},rankswap:function(){S.rank.reverse();},
+mapfocus:function(a){S.mapFocus=a;S.mapSel=null;},layer:function(a){S.layers[a]=!S.layers[a];},mapclear:function(){S.mapSel=null;S.peek=null;},
+lens:function(){S.lens=!S.lens;},limit:function(){S.limit=S.limit===45?30:45;},
+lane:function(a){var L=['Reviewed','Needs research','Dig deeper','Experience'];var b=S.board.filter(function(x){return x.id===a;})[0];b.lane=L[(L.indexOf(b.lane)+1)%4];S.fresh=b.id;},
+drawer:function(){S.drawer=!S.drawer;},
+cmd:function(){S.cmd=true;S.cap=false;S.cmdi=0;},cap:function(){S.cap=true;S.cmd=false;S.capMode='type';},
+capfromcmd:function(){S.capText=S.cmdq;S.cmd=false;S.cap=true;S.capMode='type';},
+capmode:function(a){S.capMode=a;},
+speak:function(){S.capSpoke=true;S.capText='Why does the hospital clinic charge a facility fee when my doctor’s office down the street doesn’t?';},
+photo:function(){S.capPhoto=true;S.capText='Hospital clinic bill: facility fee $412 for a level 3 visit (G0463)';},
+capsave:function(){if(!S.capText.trim()){toast('Add a note, a voice clip, or a photo first');return;}addBoard(null,S.capText.slice(0,60)+(S.capText.length>60?'…':''),S.capMode==='type'?'Needs research':'Experience');S.cap=false;S.capText='';S.capPhoto=false;S.capSpoke=false;toast('Saved to your board (private)');},
+capjoin:function(a){S.cap=false;S.capText='';S.capPhoto=false;S.capSpoke=false;if(a==='SC-2291'){go('thread',2);toast('Joined #SC-2291 · your note is attached as a claim draft');}else toast('Joined #'+a+' · opens in a later version');},
+cmdpick:function(a){cmdPick(cmdResults(S.cmdq)[Number(a)]);},
+closemodal:function(){S.cmd=false;S.cap=false;}
+};
+document.addEventListener('click',function(ev){var t=ev.target;var el=t.closest('[data-act],[data-go],[data-peek],[data-node],[data-dev],[data-step]');if(!el)return;var stop=t.closest('[data-stop]');if(stop&&!stop.contains(el))return;
+if(el.hasAttribute('data-dev')){S.device=el.getAttribute('data-dev');if(S.device==='phone'&&S.screen==='thread'&&false){}render();return;}
+if(el.hasAttribute('data-peek')){ev.preventDefault();S.peek=el.getAttribute('data-peek');render();return;}
+if(el.hasAttribute('data-node')){var n=NODES.filter(function(x){return x.id===el.getAttribute('data-node');})[0];S.mapSel=S.mapSel===n.id?null:n.id;S.peek=n.k&&S.mapSel?n.k:null;render();return;}
+if(el.hasAttribute('data-go')){go(el.getAttribute('data-go'),Number(el.getAttribute('data-step'))||0);render();return;}
+var a=el.getAttribute('data-act');if(a&&ACT[a]){ACT[a](el.getAttribute('data-arg'));render();}});
+document.addEventListener('input',function(ev){var t=ev.target;var k=t.getAttribute&&t.getAttribute('data-input');
+if(k==='guess'){S.guess=Number(t.value);var g=document.getElementById('guessv');if(g)g.textContent=S.guess+'%';}
+else if(k==='phase'||k==='beds'){S[k]=Number(t.value);updCalc();}
+else if(t.id==='cmdin'){S.cmdq=t.value;S.cmdi=0;document.getElementById('cmdres').innerHTML=cmdList();}
+else if(t.id==='capta'){S.capText=t.value;document.getElementById('dup').innerHTML=dupHTML(S.capText);}
+save();});
+var hoverClaim=null;document.addEventListener('mouseover',function(ev){var c=ev.target.closest&&ev.target.closest('[data-claim]');hoverClaim=c?c.getAttribute('data-claim'):null;});
+document.addEventListener('keydown',function(ev){var k=ev.key;
+if((ev.metaKey||ev.ctrlKey)&&k.toLowerCase()==='k'){ev.preventDefault();if(S.cmd)S.cmd=false;else ACT.cmd();render();return;}
+if(k==='Escape'){if(S.cmd||S.cap){S.cmd=false;S.cap=false;}else if(S.peek)S.peek=null;else if(S.mapSel)S.mapSel=null;render();return;}
+if(S.cmd){var r=cmdResults(S.cmdq);if(k==='ArrowDown'){ev.preventDefault();S.cmdi=Math.min(r.length-1,S.cmdi+1);document.getElementById('cmdres').innerHTML=cmdList();}else if(k==='ArrowUp'){ev.preventDefault();S.cmdi=Math.max(0,S.cmdi-1);document.getElementById('cmdres').innerHTML=cmdList();}else if(k==='Enter'&&r[S.cmdi]){ev.preventDefault();cmdPick(r[S.cmdi]);render();}return;}
+var tag=(ev.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
+if(k==='Enter'&&ev.target.getAttribute&&ev.target.getAttribute('data-peek')){S.peek=ev.target.getAttribute('data-peek');render();return;}
+var map={f:'F',e:'E',o:'O',x:'X',d:'D'};var cid=hoverClaim||(ev.target.getAttribute&&ev.target.getAttribute('data-claim'));if(cid&&map[k.toLowerCase()]&&S.screen==='thread'&&S.step===2&&!ev.metaKey&&!ev.ctrlKey){ACT.label(cid+':'+map[k.toLowerCase()]);render();}
+});
+window.__SC={state:function(){return S;},render:render};
+render();
+})();
+</script></body></html>
